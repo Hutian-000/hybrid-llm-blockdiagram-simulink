@@ -1,0 +1,14 @@
+{
+  "mfile": ".\\runs\\deg_codegen\\img_A_tiny50_claude.m",
+  "run_ok": true,
+  "error": "",
+  "sum_signs": "+-",
+  "sum_port_src": [
+    "step",
+    "feedback"
+  ],
+  "feedback_sign": "-",
+  "final_value": 0.33333333333330212,
+  "expected_final": 1,
+  "final_ok": false
+}

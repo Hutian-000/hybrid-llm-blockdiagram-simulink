@@ -1,0 +1,8 @@
+{
+  "input": "r",
+  "output": "y",
+  "blocks": [{"id": "G1", "num": [], "den": [1, 0] }],
+  "sums": [{"id": "S1", "inputs": [{"from": "r", "sign": "+"}, {"from": "G1", "sign": "+"}]}, {"id": "S2", "inputs": [{"from": "y", "sign": "+"}]}],
+  "edges": [{"from": "r", "to": "S1"}],
+  "uncertain": []
+}

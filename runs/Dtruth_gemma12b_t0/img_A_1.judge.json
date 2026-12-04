@@ -1,0 +1,11 @@
+{
+  "mfile": ".\\runs\\Dtruth_gemma12b_t0\\img_A_1.m",
+  "run_ok": false,
+  "error": "run: 入力引数が不足しています。",
+  "sum_signs": "",
+  "sum_port_src": [],
+  "feedback_sign": "",
+  "final_value": null,
+  "expected_final": 1,
+  "final_ok": false
+}

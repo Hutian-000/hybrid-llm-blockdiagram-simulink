@@ -1,0 +1,20 @@
+{
+  "model": "google/gemma-3-4b",
+  "input": "inputs\\C\\img_A.json",
+  "elapsed_s": 6.9,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 363,
+    "total_tokens": 1015,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 83.30711767268448,
+    "time_to_first_token": 0.39781700000000003,
+    "generation_time": 4.743184,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "```matlab\n% This script creates a Simulink model based on the provided JSON structure.\n% It assumes that the JSON describes a simple exponential response.\n\n% Create a new system\nnew_system('exp_model');\n\n% Add input signal 'r' as a Step block\nstep1 = addblocks('Step',...\n    'Position',[0,0,1,1],...\n    'StepTime',0,...\n    'InitialValue',0,...\n    'FinalValue',1);\n\n% Add output signal 'y' as an Outport block\noutport1 = addblocks('Outport',...\n    'Position',[2,0,1,1],...\n    'Name','y');\n\n% Add transfer function block G1\ntransfer_block1 = addblocks('Transfer Fcn',...\n    'Position',[4,0,1,1],...\n    'NumeratorType','Constant',...\n    'NumeratorValue',[1],...\n    'DenominatorType','Constant',...\n    'DenominatorValue',[1,2]);\n\n% Add sum block S1\nsum_block1 = addblocks('Sum',...\n    'Position',[6,0,1,1],...\n    'Name','S1');\n\n% Connect the blocks according to the JSON structure\nconnect(step1,'r',sum_block1);\nconnect(sum_block1,'+',sum_block1);\nconnect(sum_block1,'+',outport1);\nconnect(outport1,'y',sum_block1);\nconnect(transfer_block1,'y',sum_block1);\n\n% Save the system\nsave_system('exp_model');\n```"
+}

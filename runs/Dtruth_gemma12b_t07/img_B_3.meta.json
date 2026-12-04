@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_B.json",
+  "run": 3,
+  "seed": 44,
+  "temperature": 0.7,
+  "elapsed_s": 45.41,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 621,
+    "total_tokens": 1273,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 14.424700261126628,
+    "time_to_first_token": 0.34582100000000005,
+    "generation_time": 43.32765,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% MATLABスクリプト\n\n% モデル名の定義\nmodelName = 'exp_model';\n\n% モデルが存在する場合、保存せずに閉じる\nif exist(modelName, 'file') == 2\n    open_system(modelName);\n    saveas(findobj('Type','blockdiagram'),'exp_model.mdl'); % 保存を促す\n    close_system(modelName,0);\nend\n\n% 新しいシステムを作成\nnew_system(modelName);\n\n% Stepブロックの作成と設定\nstepBlock = add_block('Step', [100, 100], 'Gain');\nset_param(stepBlock, 'StepTime', '0');\nset_param(stepBlock, 'InitialValue', '0');\nset_param(stepBlock, 'FinalValue', '1');\nadd_block('Sum', [300, 100]);\nsumS1 = findobj('Type','blockdiagram');\n\n% Sumブロックの作成と設定 (S1)\nsumBlock = add_block('Sum', [300, 100], 'Gain');\nset_param(sumBlock, 'InputSign', '+-');\n\n% Transfer Function ブロックの作成と設定 (G1)\ntfBlock = add_block('TransferFcn', [500, 100], 'Gain');\nset_param(tfBlock, 'Numerator', '[1]');\nset_param(tfBlock, 'Denominator', '[1 2]');\n\n% Outportブロックの作成と設定 (y)\noutportBlock = add_block('Outport', [700, 100], 'Gain');\nset_param(outportBlock, 'Name', 'y');\n\n% ブロック間の接続\nconnect_blocks({stepBlock, sumBlock},'r'); % Step -> Sum\nconnect_blocks({sumBlock, tfBlock},'s');   % Sum -> TransferFcn\nconnect_blocks({tfBlock, outportBlock},'y'); % TransferFcn -> Outport\n\n% フィードバックループの作成\nfeedbackLine = add_block('Sum', [300, 250], 'Gain');\nset_param(feedbackLine, 'InputSign', '+-');\nconnect_blocks({outportBlock, feedbackLine},'y'); % Output -> Sum (フィードバック)\nconnect_blocks({feedbackLine, sumBlock},{1,2});%Sum -> Sum\n\n% 入力信号の接続 (r)\ninputPort = add_block('Input', [100, 250], 'Gain');\nset_param(inputPort, 'Name', 'r');\nconnect_blocks({inputPort, stepBlock},'s'); % Input -> Step\n\n% モデルを保存\nsaveas(findobj('Type','blockdiagram'),modelName);\n"
+}

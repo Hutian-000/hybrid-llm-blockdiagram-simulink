@@ -1,0 +1,11 @@
+{
+  "mfile": ".\\runs\\Dtruth_gemma12b_t07\\img_A_1.m",
+  "run_ok": false,
+  "error": "run: 関数 'step_block' (タイプ'char' の入力引数) が未定義です。",
+  "sum_signs": "",
+  "sum_port_src": [],
+  "feedback_sign": "",
+  "final_value": null,
+  "expected_final": 1,
+  "final_ok": false
+}

@@ -1,0 +1,23 @@
+{
+  "model": "qwen/qwen3-vl-8b",
+  "input": "inputs\\C\\img_A.json",
+  "run": 4,
+  "seed": 45,
+  "temperature": 0.7,
+  "elapsed_s": 10.48,
+  "usage": {
+    "prompt_tokens": 665,
+    "completion_tokens": 427,
+    "total_tokens": 1092,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 50.869941679880704,
+    "time_to_first_token": 0.032463,
+    "generation_time": 8.40676,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "close_system('exp_model', 'r');\nnew_system('exp_model');\n\n% Step ブロックを配置\nstep_block = add_block('simulink/Continuous/Step', 'exp_model/r');\nset_param(step_block, 'InitialValue', '0');\nset_param(step_block, 'FinalValue', '1');\nset_param(step_block, 'StepTime', '0');\n\n% Sum ブロックを配置\nsum_block = add_block('simulink/Sum', 'exp_model/S1');\nset_param(sum_block, 'Inputs', '+-');\n\n% Transfer Fcn ブロックを配置\ntf_block = add_block('simulink/Continuous/Transfer Fcn', 'exp_model/G1');\nset_param(tf_block, 'Numerator', '1');\nset_param(tf_block, 'Denominator', '1 2');\n\n% Outport ブロックを配置\noutport_block = add_block('simulink/Output', 'exp_model/y');\nset_param(outport_block, 'Name', 'y');\n\n% 信号線を接続\nadd_line('exp_model', 'r', 'S1', '1');\nadd_line('exp_model', 'S1', 'G1', '1');\nadd_line('exp_model', 'G1', 'y', '1');\nadd_line('exp_model', 'y', 'S1', '2');\n\n% ブロックの位置を設定（重複しないように）\nset_param('exp_model/r', 'Position', '[-200, 100, 100, 50]');\nset_param('exp_model/S1', 'Position', '[-100, 200, 100, 50]');\nset_param('exp_model/G1', 'Position', '[-100, 50, 100, 50]');\nset_param('exp_model/y', 'Position', '[200, 200, 100, 50]');\n\nsave_system('exp_model');"
+}

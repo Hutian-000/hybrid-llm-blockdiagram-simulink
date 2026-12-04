@@ -1,0 +1,45 @@
+== 読み取り（フォルダ × 画像: 正しく読めた数 / 回数, 符号OK, 接続OK, 伝達関数OK, 平均秒, 平均tok/s）
+A_gemma12b_t0          img_A: 0/5  sign 5  edges 0  tf 5  fb[+,+,+,+,+]  13.9s  15tok/s
+A_gemma12b_t0          img_B: 0/5  sign 5  edges 0  tf 5  fb[-,-,-,-,-]  13.2s  16tok/s
+A_gemma12b_t07         img_A: 3/5  sign 5  edges 3  tf 5  fb[+,+,+,+,+]  12.1s  16tok/s
+A_gemma12b_t07         img_B: 1/5  sign 5  edges 1  tf 5  fb[-,-,-,-,-]  12.0s  16tok/s
+A_gemma4b_t0           img_A: 0/5  sign 5  edges 0  tf 0  fb[+,+,+,+,+]  4.4s  77tok/s
+A_gemma4b_t0           img_B: 0/5  sign 5  edges 0  tf 0  fb[-,-,-,-,-]  4.7s  77tok/s
+A_gemma4b_t07          img_A: 0/5  sign 5  edges 0  tf 0  fb[+,+,+,+,+]  4.6s  78tok/s
+A_gemma4b_t07          img_B: 0/5  sign 4  edges 0  tf 0  fb[-,-,-,-,['-', '+']]  4.2s  76tok/s
+A_qwen3vl8b_t0         img_A: 5/5  sign 5  edges 5  tf 5  fb[+,+,+,+,+]  7.0s  45tok/s
+A_qwen3vl8b_t0         img_B: 5/5  sign 5  edges 5  tf 5  fb[-,-,-,-,-]  6.2s  50tok/s
+A_qwen3vl8b_t07        img_A: 5/5  sign 5  edges 5  tf 5  fb[+,+,+,+,+]  6.3s  49tok/s
+A_qwen3vl8b_t07        img_B: 5/5  sign 5  edges 5  tf 5  fb[-,-,-,-,-]  6.2s  50tok/s
+B                      img_A: 5/5  sign 5  edges 5  tf 5  fb[+,+,+,+,+]  0.0s  0tok/s
+B                      img_B: 5/5  sign 5  edges 5  tf 5  fb[-,-,-,-,-]  0.0s  0tok/s
+
+== コード生成とSimulink（フォルダ × 画像: 成功 / 回数, 分類）
+A<-A_gemma12b_t07      img_A: 3/5  {'成功': 3, '読み取りのミス': 2}
+A<-A_gemma12b_t0       img_A: 0/5  {'読み取りのミス': 5, '成功': 0}
+A<-A_gemma4b_t07       img_A: 0/5  {'読み取りのミス': 3, '偶然の合格（読み取りは誤り）': 2, '成功': 0}
+A<-A_gemma4b_t0        img_A: 0/5  {'読み取りのミス': 5, '成功': 0}
+A<-A_qwen3vl8b_t07     img_A: 5/5  {'成功': 5}
+A<-A_qwen3vl8b_t0      img_A: 5/5  {'成功': 5}
+A<-A_gemma4b_t07       img_B: 0/5  {'読み取りのミス': 5, '成功': 0}
+A<-A_gemma12b_t07      img_B: 1/5  {'読み取りのミス': 3, '偶然の合格（読み取りは誤り）': 1, '成功': 1}
+A<-A_gemma12b_t0       img_B: 0/5  {'読み取りのミス': 5, '成功': 0}
+A<-A_gemma4b_t0        img_B: 0/5  {'読み取りのミス': 5, '成功': 0}
+A<-A_qwen3vl8b_t07     img_B: 5/5  {'成功': 5}
+A<-A_qwen3vl8b_t0      img_B: 5/5  {'成功': 5}
+B                      img_A: 5/5  {'成功': 5}
+B                      img_B: 5/5  {'成功': 5}
+C                      img_A: 5/5  {'成功': 5}
+C                      img_B: 5/5  {'成功': 5}
+D_qwen3vl8b_t0         img_A: 0/1  {'コード生成のミス': 1, '成功': 0}
+D_qwen3vl8b_t0         img_B: 0/1  {'コード生成のミス': 1, '成功': 0}
+D_qwen3vl8b_t07        img_A: 0/5  {'コード生成のミス': 5, '成功': 0}
+D_qwen3vl8b_t07        img_B: 0/5  {'コード生成のミス': 5, '成功': 0}
+Dtruth_gemma12b_t0     img_A: 0/1  {'コード生成のミス': 1, '成功': 0}
+Dtruth_gemma12b_t0     img_B: 0/1  {'コード生成のミス': 1, '成功': 0}
+Dtruth_gemma12b_t07    img_A: 0/5  {'コード生成のミス': 5, '成功': 0}
+Dtruth_gemma12b_t07    img_B: 0/5  {'コード生成のミス': 5, '成功': 0}
+Dtruth_qwen3vl8b_t0    img_A: 0/1  {'コード生成のミス': 1, '成功': 0}
+Dtruth_qwen3vl8b_t0    img_B: 0/1  {'コード生成のミス': 1, '成功': 0}
+Dtruth_qwen3vl8b_t07   img_A: 0/5  {'コード生成のミス': 5, '成功': 0}
+Dtruth_qwen3vl8b_t07   img_B: 0/5  {'コード生成のミス': 5, '成功': 0}

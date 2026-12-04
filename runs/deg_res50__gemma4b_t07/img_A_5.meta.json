@@ -1,0 +1,37 @@
+{
+  "model": "google/gemma-3-4b",
+  "image": "img_A.png",
+  "run": 5,
+  "seed": 46,
+  "temperature": 0.7,
+  "max_tokens": 1024,
+  "schema": true,
+  "elapsed_s": 4.55,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 184,
+    "total_tokens": 836,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 78.09886035411644,
+    "time_to_first_token": 0.09434300000000001,
+    "generation_time": 2.437527,
+    "stop_reason": "eosFound"
+  },
+  "model_info": {
+    "arch": "gemma3",
+    "quant": "Q4_K_M",
+    "format": "gguf",
+    "context_length": 4096
+  },
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-nvidia-cuda12-avx2",
+    "version": "2.84.0",
+    "supported_formats": [
+      "gguf"
+    ]
+  }
+}

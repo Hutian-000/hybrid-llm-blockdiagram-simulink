@@ -1,0 +1,13 @@
+{
+  "input": "r",
+  "output": "y",
+  "blocks": [{"id": "G1", "num": [1], "den": [1, 2]}],
+  "sums": [{"id": "S1", "inputs": [{"from": "r", "sign": "+"}, {"from": "y", "sign": "+"}]}],
+  "edges": [
+    {"from": "r", "to": "S1"},
+    {"from": "S1", "to": "G1"},
+    {"from": "G1", "to": "y"},
+    {"from": "y", "to": "S1"}
+  ],
+  "uncertain": ["解像度が低く、フィードバック側（下側）の加算点の符号が+か-か判別しにくい。+に見えたので+とした"]
+}

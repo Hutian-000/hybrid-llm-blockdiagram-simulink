@@ -1,0 +1,23 @@
+{
+  "model": "qwen/qwen3-vl-8b",
+  "input": "inputs\\A\\img_B_e3d03996.json",
+  "run": 1,
+  "seed": 42,
+  "temperature": 0.7,
+  "elapsed_s": 10.51,
+  "usage": {
+    "prompt_tokens": 664,
+    "completion_tokens": 429,
+    "total_tokens": 1093,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 50.950973735011125,
+    "time_to_first_token": 0.048385,
+    "generation_time": 8.448617,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "close_system('exp_model', 'r');\nnew_system('exp_model');\nset_param('exp_model', 'Name', 'exp_model');\n\n% Add Step block for input r\nstep_block = add_block('simulink/Continuous/Step', 'exp_model/r');\nset_param(step_block, 'StepTime', '0');\nset_param(step_block, 'InitialValue', '0');\nset_param(step_block, 'FinalValue', '1');\n\n% Add Sum block for S1\nsum_block = add_block('simulink/Math Operations/Sum', 'exp_model/S1');\nset_param(sum_block, 'Inputs', '+-');\nset_param(sum_block, 'Signs', '+-');\n\n% Add Transfer Fcn block for G1\ntf_block = add_block('simulink/Continuous/Transfer Fcn', 'exp_model/G1');\nset_param(tf_block, 'Numerator', '[1]');\nset_param(tf_block, 'Denominator', '[1 2]');\n\n% Add Outport block for output y\noutport_block = add_block('simulink/Sinks/Outport', 'exp_model/y');\nset_param(outport_block, 'Name', 'y');\n\n% Connect edges\nadd_line('exp_model', 'r', 'S1', '1');\nadd_line('exp_model', 'S1', 'G1', '1');\nadd_line('exp_model', 'G1', 'y', '1');\nadd_line('exp_model', 'y', 'S1', '2');\n\n% Set block positions to avoid overlap\nset_param(sum_block, 'Position', '[100 100 200 200]');\nset_param(tf_block, 'Position', '[300 100 400 200]');\nset_param(outport_block, 'Position', '[500 100 600 200]');\nset_param(step_block, 'Position', '[100 300 200 400]');\n\nsave_system('exp_model');"
+}

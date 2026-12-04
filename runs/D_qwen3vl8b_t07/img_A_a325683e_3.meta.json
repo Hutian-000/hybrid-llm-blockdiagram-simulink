@@ -1,0 +1,23 @@
+{
+  "model": "qwen/qwen3-vl-8b",
+  "input": "inputs\\A\\img_A_a325683e.json",
+  "run": 3,
+  "seed": 44,
+  "temperature": 0.7,
+  "elapsed_s": 11.4,
+  "usage": {
+    "prompt_tokens": 665,
+    "completion_tokens": 473,
+    "total_tokens": 1138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 50.89501361495528,
+    "time_to_first_token": 0.037746,
+    "generation_time": 9.311739,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "close_system('exp_model', 'r'); % 既存モデルがあれば閉じる\nexp_model = new_system;\n\n% Step ブロックを追加（入力 r）\nstep_block = add_block('simulink/Continuous/Step', exp_model, 'r');\nset_param(step_block, 'StepTime', '0', 'InitialValue', '0', 'FinalValue', '1');\n\n% Sum ブロックを追加（加算点 S1）\nsum_block = add_block('simulink/Continuous/Sum', exp_model, 'S1');\nset_param(sum_block, 'Inputs', '+');\n\n% Transfer Fcn ブロックを追加（G1）\ntf_block = add_block('simulink/Continuous/Transfer Fcn', exp_model, 'G1');\nset_param(tf_block, 'Numerator', '[1]', 'Denominator', '[1 2]');\n\n% Outport ブロックを追加（出力 y）\noutport_block = add_block('simulink/Continuous/Outport', exp_model, 'y');\nset_param(outport_block, 'Name', 'y');\n\n% 信号線を追加\nadd_line(exp_model, 'r', 'S1', 1, 1); % r -> S1\nadd_line(exp_model, 'S1', 'G1', 1, 1); % S1 -> G1\nadd_line(exp_model, 'G1', 'y', 1, 1); % G1 -> y\nadd_line(exp_model, 'y', 'S1', 1, 2); % y -> S1 (フィードバック)\n\n% ブロックの位置を設定（重複しないように）\nset_param(step_block, 'Position', '[50 50 100 100]');\nset_param(sum_block, 'Position', '[200 50 100 100]');\nset_param(tf_block, 'Position', '[300 50 100 100]');\nset_param(outport_block, 'Position', '[400 50 100 100]');\n\n% モデルを保存\nsave_system('exp_model');"
+}

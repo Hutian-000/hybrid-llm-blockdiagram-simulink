@@ -1,0 +1,11 @@
+{
+  "mfile": ".\\runs\\A_codegen\\img_A_6b15b439.m",
+  "run_ok": true,
+  "error": "structure: Sumブロックが 2 個あります",
+  "sum_signs": "",
+  "sum_port_src": [],
+  "feedback_sign": "",
+  "final_value": 0,
+  "expected_final": 1,
+  "final_ok": false
+}

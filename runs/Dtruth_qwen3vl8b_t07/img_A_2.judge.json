@@ -1,0 +1,11 @@
+{
+  "mfile": ".\\runs\\Dtruth_qwen3vl8b_t07\\img_A_2.m",
+  "run_ok": false,
+  "error": "run: 無効な Simulink オブジェクト名: 'exp_model'。",
+  "sum_signs": "",
+  "sum_port_src": [],
+  "feedback_sign": "",
+  "final_value": null,
+  "expected_final": 1,
+  "final_ok": false
+}

@@ -1,0 +1,11 @@
+{
+  "mfile": ".\\runs\\smoke_Dcode_gemma4b\\img_B.m",
+  "run_ok": false,
+  "error": "run: 関数 'addblocks' (タイプ'char' の入力引数) が未定義です。",
+  "sum_signs": "",
+  "sum_port_src": [],
+  "feedback_sign": "",
+  "final_value": null,
+  "expected_final": 0.33333333333333331,
+  "final_ok": false
+}

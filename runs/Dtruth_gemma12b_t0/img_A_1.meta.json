@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_A.json",
+  "run": 1,
+  "seed": 42,
+  "temperature": 0.0,
+  "elapsed_s": 37.42,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 550,
+    "total_tokens": 1202,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.949528139456167,
+    "time_to_first_token": 0.8878189999999999,
+    "generation_time": 35.3089,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% MATLABスクリプト\n\n% モデル名\nmodelName = 'exp_model';\n\n% 既存のモデルを閉じる (保存せずに)\ntry\n    open_system(modelName);\n    close_system(modelName, 0);\ncatch\n    % モデルが存在しない場合は無視\nend\n\n% 新しいシステムを作成\nnew_system(modelName);\n\n% 入力 r を作成\nstepBlock = add_block('Step', [100, 100], 'r');\nset_param(stepBlock, 'StepTime', '0');\nset_param(stepBlock, 'InitialValue', '0');\nset_param(stepBlock, 'FinalValue', '1');\n\n% 出力 y を作成\noutportBlock = add_block('Outport', [500, 100], 'y');\n\n% 加算点 S1 を作成\nsumBlock = add_block('Sum', [300, 200], 'S1');\nset_param(sumBlock, 'InputSign', '+-'); % Inputs: r(+), y(+)\n\n% 伝達関数 G1 を作成\ntransferFcnBlock = add_block('TransferFcn', [400, 350], 'G1');\ntfNum = [1];\ntfDen = [1, 2];\nset_param(transferFcnBlock, 'Numerator', num2str(tfNum));\nset_param(transferFcnBlock, 'Denominator', num2str(tfDen));\n\n% エッジを作成\nadd_line('r', stepBlock, sumBlock);\nadd_line('S1', sumBlock, transferFcnBlock);\nadd_line('G1', transferFcnBlock, outportBlock);\n\n% フィードバックループを作成\nfeedbackLine = add_line('y', outportBlock, sumBlock);\nset(get(feedbackLine, 'DstPort'), 'R'); % Destination portを右に設定\nset(get(feedbackLine, 'SrcPort'), 'L'); % Source portを左に設定\n\n% ブロックの位置調整 (必要に応じて)\nmove_block(stepBlock, [100, 100]);\nmove_block(outportBlock, [500, 100]);\nmove_block(sumBlock, [300, 200]);\nmove_block(transferFcnBlock, [400, 350]);\n\n% モデルを保存\nsave_system(modelName);\n"
+}

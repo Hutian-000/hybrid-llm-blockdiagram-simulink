@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_B.json",
+  "run": 1,
+  "seed": 42,
+  "temperature": 0.0,
+  "elapsed_s": 37.82,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 554,
+    "total_tokens": 1206,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.867035960212476,
+    "time_to_first_token": 0.7753,
+    "generation_time": 35.62743,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% MATLABスクリプト\n\n% モデル名\nmodelName = 'exp_model';\n\n% 既存のモデルを閉じる (保存せずに)\ntry\n    open_system(modelName);\n    close_system(modelName, 0);\ncatch\nend\n\n% 新しいシステムを作成\nnew_system(modelName);\n\n% Step ブロックを追加\nstepBlock = add_block('Step', [100, 100], 'r');\nset_param(stepBlock, 'StepTime', '0');\nset_param(stepBlock, 'InitialValue', '0');\nset_param(stepBlock, 'FinalValue', '1');\n\n% Sum ブロックを追加\nsumBlock = add_block('Sum', [300, 100], 'S1');\nset_param(sumBlock, 'InputSign', '+-');\n\n% Transfer Fcn ブロックを追加\ntransferFcnBlock = add_block('TransferFcn', [500, 100], 'G1');\ntfNum = [1];\ntfDen = [1, 2];\nset_param(transferFcnBlock, 'Numerator', num2str(tfNum));\nset_param(transferFcnBlock, 'Denominator', num2str(tfDen));\n\n% Outport ブロックを追加\noutportBlock = add_block('Outport', [700, 100], 'y');\n\n% エッジを作成\nadd_line(modelName, 'r', 'S1');\nadd_line(modelName, 'S1', 'G1');\nadd_line(modelName, 'G1', 'y');\nadd_line(modelName, 'y', 'S1');\n\n% フィードバックループの作成 (y から S1 への分岐)\nfeedbackLine = add_line(modelName, 'y', 'S1');\nset_param(feedbackLine, 'BranchingPortOffset', '2'); % y の出力ポートを 2 に設定\n\n% ブロックの位置調整 (必要に応じて微調整してください)\nmove_block(modelName, stepBlock, [100, 100]);\nmove_block(modelName, sumBlock, [300, 100]);\nmove_block(modelName, transferFcnBlock, [500, 100]);\nmove_block(modelName, outportBlock, [700, 100]);\n\n% モデルを保存\nsave_system(modelName);\n"
+}

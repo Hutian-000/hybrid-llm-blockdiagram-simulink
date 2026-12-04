@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_B.json",
+  "run": 2,
+  "seed": 43,
+  "temperature": 0.7,
+  "elapsed_s": 39.2,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 578,
+    "total_tokens": 1230,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.674876652711315,
+    "time_to_first_token": 0.319684,
+    "generation_time": 37.13018100000001,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% MATLABスクリプト\n\n% モデル名\nmodelName = 'exp_model';\n\n% 既存のモデルを閉じる (保存せずに)\nif exist(modelName, 'file') == 2\n    open_system(modelName);\n    close_system(modelName, 0); % 保存せずに閉じる\nend\n\n% 新しいシステムを作成\nnew_system(modelName);\n\n% 入力ポートの作成\ninputPortHandle = add_block('simulink/sources/step', 'r');\nset_param(inputPortHandle, 'StepTime', '0');\nset_param(inputPortHandle, 'InitialValue', '0');\nset_param(inputPortHandle, 'FinalValue', '1');\n\n% 出力ポートの作成\noutputPortHandle = add_block('simulink/sinks/outport', 'y');\n\n% Sum ブロック S1 の作成\nsumBlockHandle = add_block('simulink/mathoperations/add', 'S1');\n\n% Transfer Fcn ブロック G1 の作成\ntransferFcnBlockHandle = add_block('simulink/controlsystems/transferfn', 'G1');\nset_param(transferFcnBlockHandle, 'Numerator', '1');\nset_param(transferFcnBlockHandle, 'Denominator', '[1 2]');\n\n% エッジの接続\nconnect_blocks({inputPortHandle, sumBlockHandle}, {'r'}, {'S1'});\nconnect_blocks({sumBlockHandle, transferFcnBlockHandle}, {'S1'}, {'G1'});\nconnect_blocks({transferFcnBlockHandle, outputPortHandle}, {'y'}, {'y'});\n\n% フィードバックループの作成 (y から S1 へ)\nfeedbackLine = add_block('simulink/utilities/branch', 'Feedback');\nconnect_blocks({outputPortHandle, feedbackLine}, {'y'}, {'S1'});\n\n\n\n% ブロックの位置調整（重なり防止）\nset(inputPortHandle, 'Position', [50 250 150 300]);\nset(sumBlockHandle, 'Position', [250 250 150 300]);\nset(transferFcnBlockHandle, 'Position', [450 250 150 300]);\nset(outputPortHandle, 'Position', [650 250 150 300]);\nset(feedbackLine, 'Position',[600 250 600 300]); %フィードバックループの配置\n\n% モデルの保存\nsave_system('exp_model');\n"
+}

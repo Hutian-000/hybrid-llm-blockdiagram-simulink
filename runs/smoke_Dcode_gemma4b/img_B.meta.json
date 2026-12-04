@@ -1,0 +1,20 @@
+{
+  "model": "google/gemma-3-4b",
+  "input": "inputs\\C\\img_B.json",
+  "elapsed_s": 5.59,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 270,
+    "total_tokens": 922,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 83.37259180283158,
+    "time_to_first_token": 0.295867,
+    "generation_time": 3.5223470000000003,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "```matlab\n% This script creates a Simulink model based on the provided JSON structure.\n% It assumes that the JSON describes a system with one input 'r', one output 'y',\n% and a transfer function block 'G1'.\n\n% Create a new MATLAB R2025a system\nnew_system('exp_model');\n\n% Add an input signal 'r' as a Step block\nr = addblocks('Step', 'r', 0, 0, 1);\n\n% Add the transfer function block 'G1'\nG1 = addblocks('TransferFcn', 'G1', [1, 1], [1, 2]);\n\n% Add a Sum block 'S1' with two inputs\nS1 = addblocks('Sum', 'S1');\n\n% Connect the signals according to the JSON structure\nconnect('r', 'S1');\nconnect('y', 'S1');\nconnect('S1', 'G1');\nconnect('G1', 'y');\n\n% Add an Outport block for the output signal 'y'\ny = addblocks('Outport', 'y');\nconnect('y', 'y');\n\n% Save the Simulink model\nsave_system('exp_model');\n```"
+}

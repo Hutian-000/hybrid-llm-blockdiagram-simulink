@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "block_diagram",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["input", "output", "blocks", "sums", "edges", "uncertain"],
+  "properties": {
+    "input": {"type": "string", "description": "入力信号のID（例: r）"},
+    "output": {"type": "string", "description": "出力信号のID（例: y）"},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "num", "den"],
+        "properties": {
+          "id": {"type": "string"},
+          "num": {"type": "array", "items": {"type": "number"}, "description": "分子の係数（sの高次から）"},
+          "den": {"type": "array", "items": {"type": "number"}, "description": "分母の係数（sの高次から）"}
+        }
+      }
+    },
+    "sums": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "inputs"],
+        "properties": {
+          "id": {"type": "string"},
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "sign"],
+              "properties": {
+                "from": {"type": "string"},
+                "sign": {"type": "string", "enum": ["+", "-"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to"],
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"}
+        }
+      }
+    },
+    "uncertain": {"type": "array", "items": {"type": "string"}, "description": "自信のない点。なければ空"}
+  }
+}

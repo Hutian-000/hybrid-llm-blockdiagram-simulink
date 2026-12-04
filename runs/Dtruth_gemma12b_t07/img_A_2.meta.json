@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_A.json",
+  "run": 2,
+  "seed": 43,
+  "temperature": 0.7,
+  "elapsed_s": 30.3,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 444,
+    "total_tokens": 1096,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.868603663175815,
+    "time_to_first_token": 0.306931,
+    "generation_time": 28.223691,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% モデル名\nmodelName = 'exp_model';\n\n% モデルが存在するか確認し、存在する場合は閉じる\nif exist(modelName, 'file') == 2\n    open_system(modelName);\n    close_system(modelName);\nend\n\n% 新しいシステムを作成\nnew_system(modelName);\n\n% ブロックの作成と配置\n% Stepブロック（入力）\nstepBlock = add_block('Step', [100, 100], 'Gain');\nset_param(stepBlock, 'StepTime', '0');\nset_param(stepBlock, 'InitialValue', '0');\nset_param(stepBlock, 'FinalValue', '1');\n\n% Transfer Functionブロック（G1）\ntransferFcnBlock = add_block('TransferFcn', [300, 100], 'Gain');\nset_param(transferFcnBlock, 'Numerator', '[1]');\nset_param(transferFcnBlock, 'Denominator', '[1 2]');\n\n% Sumブロック（S1）\nsumBlock = add_block('Sum', [200, 300], 'Gain');\nset_param(sumBlock, 'Vi1', '+');\nset_param(sumBlock, 'Vi2', '+');\n\n% Outportブロック（出力 y）\noutportBlock = add_block('Outport', [500, 100], 'Gain');\nset_param(outportBlock, 'Name', 'y');\n\n% ブロック間の接続\nconnect(stepBlock, 1, sumBlock, 1);  % r -> S1 (+)\nconnect(sumBlock, 2, transferFcnBlock, 1); % S1 (+) -> G1\nconnect(transferFcnBlock, 1, outportBlock, 1); % G1 -> y\nconnect(outportBlock, 1, sumBlock, 2);  % y -> S1 (+) (フィードバック)\n\n% モデルの保存\nsave_system(modelName);\n"
+}

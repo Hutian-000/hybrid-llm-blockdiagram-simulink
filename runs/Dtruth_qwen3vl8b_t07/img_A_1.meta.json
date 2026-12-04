@@ -1,0 +1,23 @@
+{
+  "model": "qwen/qwen3-vl-8b",
+  "input": "inputs\\C\\img_A.json",
+  "run": 1,
+  "seed": 42,
+  "temperature": 0.7,
+  "elapsed_s": 11.68,
+  "usage": {
+    "prompt_tokens": 665,
+    "completion_tokens": 479,
+    "total_tokens": 1144,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 50.98371912791816,
+    "time_to_first_token": 0.16575,
+    "generation_time": 9.541292,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "modelname = 'exp_model';\nif isdeployed\n    error('This script must be run in a non-deployed environment.');\nend\n\n% Check if model already exists and close it\nif is开着('exp_model')\n    close_system('exp_model', true);\nend\n\n% Create new model\nnew_system(modelname);\n\n% Add Step block for input r\nstepBlock = add_block('simulink/Continuous/Step', [modelname '/r_step']);\nset_param(stepBlock, 'StepTime', '0', 'InitialValue', '0', 'FinalValue', '1');\n\n% Add Sum block for S1\nsumBlock = add_block('simulink/Continuous/Sum', [modelname '/S1']);\nset_param(sumBlock, 'Inputs', '+');\n\n% Add Transfer Fcn block for G1\ntfBlock = add_block('simulink/Continuous/Transfer Fcn', [modelname '/G1']);\nset_param(tfBlock, 'Numerator', '1', 'Denominator', '1 2');\n\n% Add Outport block for output y\noutportBlock = add_block('simulink/Continuous/Outport', [modelname '/y']);\nset_param(outportBlock, 'Name', 'y');\n\n% Connect blocks according to edges\nadd_line(modelname, 'r_step', 'S1', '1');\nadd_line(modelname, 'S1', 'G1', '1');\nadd_line(modelname, 'G1', 'y', '1');\nadd_line(modelname, 'y', 'S1', '2');\n\n% Set Sum block inputs to match signs: \"+\"\nset_param(sumBlock, 'Inputs', '+');\n\n% Set block positions to avoid overlap\nset_param([modelname '/r_step'], 'Position', '[50 50 100 100]');\nset_param([modelname '/S1'], 'Position', '[150 50 100 100]');\nset_param([modelname '/G1'], 'Position', '[250 50 100 100]');\nset_param([modelname '/y'], 'Position', '[350 50 100 100]');\n\n% Save model\nsave_system('exp_model');"
+}

@@ -1,0 +1,100 @@
+{
+ "img_A_9850c917": [
+  "runs/A_gemma12b_t07/img_A_1.json"
+ ],
+ "img_A_26eb708d": [
+  "runs/A_gemma12b_t07/img_A_2.json"
+ ],
+ "img_A_0d92948c": [
+  "runs/A_gemma12b_t07/img_A_3.json"
+ ],
+ "img_A_e4a18b1d": [
+  "runs/A_gemma12b_t07/img_A_4.json"
+ ],
+ "img_A_3b149c2e": [
+  "runs/A_gemma12b_t07/img_A_5.json",
+  "runs/A_gemma12b_t0/img_A_1.json",
+  "runs/A_gemma12b_t0/img_A_2.json",
+  "runs/A_gemma12b_t0/img_A_3.json",
+  "runs/A_gemma12b_t0/img_A_4.json",
+  "runs/A_gemma12b_t0/img_A_5.json"
+ ],
+ "img_B_e3d03996": [
+  "runs/A_gemma12b_t07/img_B_1.json",
+  "runs/A_qwen3vl8b_t07/img_B_1.json",
+  "runs/A_qwen3vl8b_t07/img_B_2.json",
+  "runs/A_qwen3vl8b_t07/img_B_3.json",
+  "runs/A_qwen3vl8b_t07/img_B_4.json",
+  "runs/A_qwen3vl8b_t07/img_B_5.json",
+  "runs/A_qwen3vl8b_t0/img_B_1.json",
+  "runs/A_qwen3vl8b_t0/img_B_2.json",
+  "runs/A_qwen3vl8b_t0/img_B_3.json",
+  "runs/A_qwen3vl8b_t0/img_B_4.json",
+  "runs/A_qwen3vl8b_t0/img_B_5.json"
+ ],
+ "img_B_1cbb6b36": [
+  "runs/A_gemma12b_t07/img_B_2.json",
+  "runs/A_gemma12b_t07/img_B_3.json",
+  "runs/A_gemma12b_t0/img_B_1.json",
+  "runs/A_gemma12b_t0/img_B_2.json",
+  "runs/A_gemma12b_t0/img_B_3.json",
+  "runs/A_gemma12b_t0/img_B_4.json",
+  "runs/A_gemma12b_t0/img_B_5.json"
+ ],
+ "img_B_e09a2ad0": [
+  "runs/A_gemma12b_t07/img_B_4.json"
+ ],
+ "img_B_3fdc4821": [
+  "runs/A_gemma12b_t07/img_B_5.json"
+ ],
+ "img_A_9f85e54a": [
+  "runs/A_gemma4b_t07/img_A_1.json"
+ ],
+ "img_A_f01edcdf": [
+  "runs/A_gemma4b_t07/img_A_2.json"
+ ],
+ "img_A_d019e124": [
+  "runs/A_gemma4b_t07/img_A_3.json"
+ ],
+ "img_A_e1bff235": [
+  "runs/A_gemma4b_t07/img_A_4.json"
+ ],
+ "img_A_628dba4f": [
+  "runs/A_gemma4b_t07/img_A_5.json"
+ ],
+ "img_B_b0403b53": [
+  "runs/A_gemma4b_t07/img_B_1.json",
+  "runs/A_gemma4b_t07/img_B_3.json",
+  "runs/A_gemma4b_t0/img_B_1.json",
+  "runs/A_gemma4b_t0/img_B_2.json",
+  "runs/A_gemma4b_t0/img_B_3.json",
+  "runs/A_gemma4b_t0/img_B_4.json",
+  "runs/A_gemma4b_t0/img_B_5.json"
+ ],
+ "img_B_353d9b8c": [
+  "runs/A_gemma4b_t07/img_B_2.json",
+  "runs/A_gemma4b_t07/img_B_4.json"
+ ],
+ "img_B_09bad07a": [
+  "runs/A_gemma4b_t07/img_B_5.json"
+ ],
+ "img_A_6b15b439": [
+  "runs/A_gemma4b_t0/img_A_1.json",
+  "runs/A_gemma4b_t0/img_A_2.json",
+  "runs/A_gemma4b_t0/img_A_3.json",
+  "runs/A_gemma4b_t0/img_A_4.json",
+  "runs/A_gemma4b_t0/img_A_5.json"
+ ],
+ "img_A_a325683e": [
+  "runs/A_qwen3vl8b_t07/img_A_1.json",
+  "runs/A_qwen3vl8b_t07/img_A_2.json",
+  "runs/A_qwen3vl8b_t07/img_A_3.json",
+  "runs/A_qwen3vl8b_t07/img_A_4.json",
+  "runs/A_qwen3vl8b_t07/img_A_5.json",
+  "runs/A_qwen3vl8b_t0/img_A_1.json",
+  "runs/A_qwen3vl8b_t0/img_A_2.json",
+  "runs/A_qwen3vl8b_t0/img_A_3.json",
+  "runs/A_qwen3vl8b_t0/img_A_4.json",
+  "runs/A_qwen3vl8b_t0/img_A_5.json"
+ ]
+}

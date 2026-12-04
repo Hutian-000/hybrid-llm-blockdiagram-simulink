@@ -1,0 +1,11 @@
+{
+  "mfile": ".\\runs\\Dtruth_qwen3vl8b_t07\\img_B_1.m",
+  "run_ok": false,
+  "error": "run: 入力引数が不足しています。",
+  "sum_signs": "",
+  "sum_port_src": [],
+  "feedback_sign": "",
+  "final_value": null,
+  "expected_final": 0.33333333333333331,
+  "final_ok": false
+}

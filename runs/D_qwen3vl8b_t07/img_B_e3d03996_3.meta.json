@@ -1,0 +1,23 @@
+{
+  "model": "qwen/qwen3-vl-8b",
+  "input": "inputs\\A\\img_B_e3d03996.json",
+  "run": 3,
+  "seed": 44,
+  "temperature": 0.7,
+  "elapsed_s": 10.38,
+  "usage": {
+    "prompt_tokens": 664,
+    "completion_tokens": 423,
+    "total_tokens": 1087,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 50.96775323394621,
+    "time_to_first_token": 0.036456,
+    "generation_time": 8.316201000000001,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "close_system('exp_model', 'r'); % 既存モデルがあれば閉じる\nexp_model = new_system('exp_model');\n\n% Step ブロックを r として追加\nstepBlock = add_block('simulink/Continuous/Step', exp_model, 'r');\nset_param(stepBlock, 'InitialValue', '0', 'FinalValue', '1', 'StepTime', '0');\n\n% Outport ブロックを y として追加\noutportBlock = add_block('simulink/Sinks/Outport', exp_model, 'y');\nset_param(outportBlock, 'Name', 'y');\n\n% Transfer Fcn ブロック G1 を追加\ntransferBlock = add_block('simulink/Continuous/Transfer Fcn', exp_model, 'G1');\nset_param(transferBlock, 'Numerator', '1', 'Denominator', '1 2');\n\n% Sum ブロック S1 を追加\nsumBlock = add_block('simulink/Math Operations/Sum', exp_model, 'S1');\nset_param(sumBlock, 'Inputs', '+-');\n\n% 信号の接続\nadd_edge(exp_model, 'r', 'S1', '1');\nadd_edge(exp_model, 'S1', 'G1', '1');\nadd_edge(exp_model, 'G1', 'y', '1');\nadd_edge(exp_model, 'y', 'S1', '2');\n\n% ブロックの位置を設定（重ならないように）\nset_param(stepBlock, 'Position', '[50 50 100 100]');\nset_param(outportBlock, 'Position', '[500 200 100 100]');\nset_param(transferBlock, 'Position', '[250 100 100 100]');\nset_param(sumBlock, 'Position', '[200 200 100 100]');\n\nsave_system('exp_model');"
+}

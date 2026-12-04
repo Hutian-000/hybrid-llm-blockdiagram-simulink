@@ -1,0 +1,122 @@
+﻿folder,file,image,run_ok,sum_signs,feedback_sign,final_value,expected,final_ok,input_extract_ok,class,error
+A<-A_gemma12b_t07,A_codegen/img_A_0d92948c.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_gemma12b_t07,A_codegen/img_A_26eb708d.m,A,True,++,+,0,1,False,False,読み取りのミス,
+A<-A_gemma12b_t07,A_codegen/img_A_3b149c2e.m,A,True,++,+,1.9999546000151398,1,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_A_3b149c2e.m,A,True,++,+,1.9999546000151398,1,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_A_3b149c2e.m,A,True,++,+,1.9999546000151398,1,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_A_3b149c2e.m,A,True,++,+,1.9999546000151398,1,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_A_3b149c2e.m,A,True,++,+,1.9999546000151398,1,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_A_3b149c2e.m,A,True,++,+,1.9999546000151398,1,False,False,読み取りのミス,
+A<-A_gemma4b_t07,A_codegen/img_A_628dba4f.m,A,True,,,,1,False,False,読み取りのミス,structure: Sumブロックが 2 個あります sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma4b_t0,A_codegen/img_A_6b15b439.m,A,True,,,0,1,False,False,読み取りのミス,structure: Sumブロックが 2 個あります
+A<-A_gemma4b_t0,A_codegen/img_A_6b15b439.m,A,True,,,0,1,False,False,読み取りのミス,structure: Sumブロックが 2 個あります
+A<-A_gemma4b_t0,A_codegen/img_A_6b15b439.m,A,True,,,0,1,False,False,読み取りのミス,structure: Sumブロックが 2 個あります
+A<-A_gemma4b_t0,A_codegen/img_A_6b15b439.m,A,True,,,0,1,False,False,読み取りのミス,structure: Sumブロックが 2 個あります
+A<-A_gemma4b_t0,A_codegen/img_A_6b15b439.m,A,True,,,0,1,False,False,読み取りのミス,structure: Sumブロックが 2 個あります
+A<-A_gemma12b_t07,A_codegen/img_A_9850c917.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_gemma4b_t07,A_codegen/img_A_9f85e54a.m,A,True,,,0.9999546000151398,1,True,False,偶然の合格（読み取りは誤り）,structure: Sumブロックが 2 個あります
+A<-A_qwen3vl8b_t07,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_A_a325683e.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_gemma4b_t07,A_codegen/img_A_d019e124.m,A,True,++,+,0,1,False,False,読み取りのミス,
+A<-A_gemma4b_t07,A_codegen/img_A_e1bff235.m,A,True,++,+,1.499999998969314,1,False,False,読み取りのミス,
+A<-A_gemma12b_t07,A_codegen/img_A_e4a18b1d.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+A<-A_gemma4b_t07,A_codegen/img_A_f01edcdf.m,A,True,++,+,1,1,True,False,偶然の合格（読み取りは誤り）,
+A<-A_gemma4b_t07,A_codegen/img_B_09bad07a.m,B,True,,,,0.3333333333333333,False,False,読み取りのミス,structure: Sumブロックが 2 個あります sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma12b_t07,A_codegen/img_B_1cbb6b36.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma12b_t07,A_codegen/img_B_1cbb6b36.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_B_1cbb6b36.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_B_1cbb6b36.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_B_1cbb6b36.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_B_1cbb6b36.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma12b_t0,A_codegen/img_B_1cbb6b36.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma4b_t07,A_codegen/img_B_353d9b8c.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma4b_t07,A_codegen/img_B_353d9b8c.m,B,True,+-,-,0,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma12b_t07,A_codegen/img_B_3fdc4821.m,B,True,+-,-,0.6666666666666978,0.3333333333333333,False,False,読み取りのミス,
+A<-A_gemma4b_t07,A_codegen/img_B_b0403b53.m,B,True,+-,-,,0.3333333333333333,False,False,読み取りのミス,sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma4b_t07,A_codegen/img_B_b0403b53.m,B,True,+-,-,,0.3333333333333333,False,False,読み取りのミス,sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma4b_t0,A_codegen/img_B_b0403b53.m,B,True,+-,-,,0.3333333333333333,False,False,読み取りのミス,sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma4b_t0,A_codegen/img_B_b0403b53.m,B,True,+-,-,,0.3333333333333333,False,False,読み取りのミス,sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma4b_t0,A_codegen/img_B_b0403b53.m,B,True,+-,-,,0.3333333333333333,False,False,読み取りのミス,sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma4b_t0,A_codegen/img_B_b0403b53.m,B,True,+-,-,,0.3333333333333333,False,False,読み取りのミス,sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma4b_t0,A_codegen/img_B_b0403b53.m,B,True,+-,-,,0.3333333333333333,False,False,読み取りのミス,sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。
+A<-A_gemma12b_t07,A_codegen/img_B_e09a2ad0.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,False,偶然の合格（読み取りは誤り）,
+A<-A_gemma12b_t07,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t07,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+A<-A_qwen3vl8b_t0,A_codegen/img_B_e3d03996.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+B,B/img_A_1.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+B,B/img_A_2.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+B,B/img_A_3.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+B,B/img_A_4.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+B,B/img_A_5.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+B,B/img_B_1.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+B,B/img_B_2.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+B,B/img_B_3.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+B,B/img_B_4.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+B,B/img_B_5.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+C,C/img_A_1.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+C,C/img_A_2.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+C,C/img_A_3.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+C,C/img_A_4.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+C,C/img_A_5.m,A,True,++,+,0.9999546000151398,1,True,True,成功,
+C,C/img_B_1.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+C,C/img_B_2.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+C,C/img_B_3.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+C,C/img_B_4.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+C,C/img_B_5.m,B,True,+-,-,0.3333333333333021,0.3333333333333333,True,True,成功,
+D_qwen3vl8b_t0,D_qwen3vl8b_t0/img_A_a325683e_1.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t0,D_qwen3vl8b_t0/img_B_e3d03996_1.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_A_a325683e_1.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_A_a325683e_2.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_A_a325683e_3.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_A_a325683e_4.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_A_a325683e_5.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_B_e3d03996_1.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_B_e3d03996_2.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_B_e3d03996_3.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_B_e3d03996_4.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+D_qwen3vl8b_t07,D_qwen3vl8b_t07/img_B_e3d03996_5.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+Dtruth_gemma12b_t0,Dtruth_gemma12b_t0/img_A_1.m,A,False,,,,1,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t0,Dtruth_gemma12b_t0/img_B_1.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_A_1.m,A,False,,,,1,False,True,コード生成のミス,run: 関数 'step_block' (タイプ'char' の入力引数) が未定義です。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_A_2.m,A,False,,,,1,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_A_3.m,A,False,,,,1,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_A_4.m,A,False,,,,1,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_A_5.m,A,False,,,,1,False,True,コード生成のミス,run: 'Step' という名前のブロックがありません
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_B_1.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_B_2.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 'simulink/sources/step' という名前のブロックがありません
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_B_3.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_B_4.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_gemma12b_t07,Dtruth_gemma12b_t07/img_B_5.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_qwen3vl8b_t0,Dtruth_qwen3vl8b_t0/img_A_1.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+Dtruth_qwen3vl8b_t0,Dtruth_qwen3vl8b_t0/img_B_1.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 'simulink/Continuous/Step' という名前のブロックがありません
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_A_1.m,A,False,,,,1,False,True,コード生成のミス,"run: エラー: ファイル: <TEMP> 行: 7 列: 6
+テキスト文字が正しくありません。サポートされていない記号、非表示の文字、または非 ASCII 文字の貼り付けをチェックしてください。"
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_A_2.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_A_3.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_A_4.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_A_5.m,A,False,,,,1,False,True,コード生成のミス,run: 無効な Simulink オブジェクト名: 'exp_model'。
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_B_1.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,run: 入力引数が不足しています。
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_B_2.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,"run: エラー: ファイル: <TEMP> 行: 2 列: 6
+テキスト文字が正しくありません。サポートされていない記号、非表示の文字、または非 ASCII 文字の貼り付けをチェックしてください。"
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_B_3.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,"run: エラー: ファイル: <TEMP> 行: 2 列: 6
+テキスト文字が正しくありません。サポートされていない記号、非表示の文字、または非 ASCII 文字の貼り付けをチェックしてください。"
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_B_4.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,"run: エラー: ファイル: <TEMP> 行: 2 列: 6
+テキスト文字が正しくありません。サポートされていない記号、非表示の文字、または非 ASCII 文字の貼り付けをチェックしてください。"
+Dtruth_qwen3vl8b_t07,Dtruth_qwen3vl8b_t07/img_B_5.m,B,False,,,,0.3333333333333333,False,True,コード生成のミス,"run: エラー: ファイル: <TEMP> 行: 2 列: 6
+テキスト文字が正しくありません。サポートされていない記号、非表示の文字、または非 ASCII 文字の貼り付けをチェックしてください。"

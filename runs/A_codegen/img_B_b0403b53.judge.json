@@ -1,0 +1,14 @@
+{
+  "mfile": ".\\runs\\A_codegen\\img_B_b0403b53.m",
+  "run_ok": true,
+  "error": "sim: ブロック 'exp_model/G1' に指定された伝達関数は、時間領域において実現されせんでした。パラメーター 'Numerator' および 'Denominator' の値をチェックしてください。",
+  "sum_signs": "+-",
+  "sum_port_src": [
+    "step",
+    "feedback"
+  ],
+  "feedback_sign": "-",
+  "final_value": null,
+  "expected_final": 0.33333333333333331,
+  "final_ok": false
+}

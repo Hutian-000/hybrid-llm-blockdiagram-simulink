@@ -1,0 +1,14 @@
+{
+  "mfile": ".\\runs\\smoke_C\\img_B_1.m",
+  "run_ok": true,
+  "error": "",
+  "sum_signs": "+-",
+  "sum_port_src": [
+    "step",
+    "feedback"
+  ],
+  "feedback_sign": "-",
+  "final_value": 0.33333333333330212,
+  "expected_final": 0.33333333333333331,
+  "final_ok": true
+}

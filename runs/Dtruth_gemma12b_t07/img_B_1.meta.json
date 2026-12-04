@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_B.json",
+  "run": 1,
+  "seed": 42,
+  "temperature": 0.7,
+  "elapsed_s": 41.2,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 611,
+    "total_tokens": 1263,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.809820609594027,
+    "time_to_first_token": 0.327019,
+    "generation_time": 38.910632,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% MATLAB script to create Simulink model based on the JSON structure.\n% The script does not execute a simulation.\n\n% Uncertainties in the JSON:\n% - No information about block positions is provided. Positions are set manually to avoid overlap.\n\nclear; close all;\n\n% Delete existing model if it exists\nif exist('exp_model', 'file') == 2\n    open_system('exp_model');\n    saveas(gcf, 'exp_model'); % Save the current figure (model)\n    close_system('exp_model');\nend\n\nnew_system('exp_model');\n\n% Create Step block for input r\nstep_block = add_block('Step', [100, 100], 'r');\nset_param(step_block, 'StepTime', '0');\nset_param(step_block, 'InitialValue', '0');\nset_param(step_block, 'FinalValue', '1');\n\n% Create Sum block for S1\nsum_block = add_block('Sum', [300, 100], 'S1');\nset_param(sum_block, 'InputSign', '+-'); % Input signs: + -\n\n% Create Transfer Fcn block for G1\ntransfer_block = add_block('TransferFcn', [500, 100], 'G1');\nset_param(transfer_block, 'Numerator', '1');\nset_param(transfer_block, 'Denominator', '[1 2]');\n\n% Create Outport block for output y\noutport_block = add_block('Outport', [700, 100], 'y');\n\n% Create connections based on the edges array\nconnect_signal(step_block, '1', sum_block, '1'); % r -> S1 (+)\nconnect_signal(sum_block, '2', transfer_block, '1'); % S1 (-) -> G1\nconnect_signal(transfer_block, '1', outport_block, '1'); % G1 -> y\n% Feedback connection:  y -> S1 (-)\nfeedback_branch = add_block('Sum','',[700, 250],'fb_sum');\nset_param(feedback_branch,'InputSign','+-');\nconnect_signal(outport_block, '1', feedback_branch, '1'); % y -> fb_sum (+)\nconnect_signal(feedback_branch, '2', sum_block, '2');  % fb_sum (-) -> S1 (-)\n\n% Set block names to match the JSON IDs.\nset(findobj('G1'),'Name','G1');\nset(findobj('S1'),'Name','S1');\n\n\nsave_system('exp_model');\n"
+}

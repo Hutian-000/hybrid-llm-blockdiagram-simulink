@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_A.json",
+  "run": 5,
+  "seed": 46,
+  "temperature": 0.7,
+  "elapsed_s": 37.76,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 558,
+    "total_tokens": 1210,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.8251656158984,
+    "time_to_first_token": 0.380638,
+    "generation_time": 35.577742,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% MATLAB script to create Simulink model based on the JSON structure.\n% The script does not run a simulation, it only creates and saves the model.\n\n% Uncertain parameters: None.\n\n% Clear existing model if it exists\ntry\n    open_system('exp_model')\n    save_system('exp_model')\ncatch\n    clear all; close all;\nend\n\nnew_system('exp_model');\n\n% Create Step block (input r)\nstep_block = add_block('Step', [100, 50], 'Name', 'r');\nset_param(step_block, 'StepTime', '0');\nset_param(step_block, 'InitialValue', '0');\nset_param(step_block, 'FinalValue', '1');\n\n% Create Sum block (S1)\nsum_block = add_block('Sum', [300, 50], 'Name', 'S1');\nadd_param(sum_block, 'Gain', '+1');\nset_param(sum_block, 'InputSign', '+-');\n\n% Create Transfer Fcn block (G1)\ntransferFcn_block = add_block('TransferFcn', [500, 50], 'Name', 'G1');\ntf_num = [1];\ntf_den = [1, 2];\nset_param(transferFcn_block, 'Numerator', num2str(tf_num));\nset_param(transferFcn_block, 'Denominator', num2str(tf_den));\n\n% Create Outport block (y)\noutport_block = add_block('Outport', [700, 50], 'Name', 'y');\n\n% Create connections based on the edges array\nconnect_blocks({step_block, sum_block});\nconnect_blocks({sum_block, transferFcn_block});\nconnect_blocks({transferFcn_block, outport_block});\nconnect_blocks({outport_block, sum_block}, 'reverseDirection', true);\n\n% Set input and output ports\nset_param(step_block, 'Position', [100, 50]);\nset_param(sum_block, 'Position', [300, 50]);\nset_param(transferFcn_block, 'Position', [500, 50]);\nset_param(outport_block, 'Position', [700, 50]);\n\n% Save the model\nsave_system('exp_model');\n"
+}

@@ -1,0 +1,11 @@
+{
+  "mfile": ".\\runs\\Dtruth_qwen3vl8b_t07\\img_B_3.m",
+  "run_ok": false,
+  "error": "run: エラー: ファイル: <TEMP> 行: 2 列: 6\nテキスト文字が正しくありません。サポートされていない記号、非表示の文字、または非 ASCII 文字の貼り付けをチェックしてください。",
+  "sum_signs": "",
+  "sum_port_src": [],
+  "feedback_sign": "",
+  "final_value": null,
+  "expected_final": 0.33333333333333331,
+  "final_ok": false
+}

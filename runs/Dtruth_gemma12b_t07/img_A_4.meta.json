@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_A.json",
+  "run": 4,
+  "seed": 45,
+  "temperature": 0.7,
+  "elapsed_s": 51.07,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 766,
+    "total_tokens": 1418,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.721045440890656,
+    "time_to_first_token": 0.31923700000000005,
+    "generation_time": 48.980123,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% MATLABスクリプト\n\n% モデル名\nmodelName = 'exp_model';\n\n% 既存のモデルを閉じる（保存せずに）\nif exist(modelName, 'file') == 2\n    open_system(modelName);\n    close_system(modelName, 0);\nend\n\n% 新しいシステムを作成\nnew_system(modelName);\n\n% Step ブロック (入力 r)\nstepBlock = add_block('Step', [100, 100], 'Gain');\nset_param(stepBlock, 'StepTime', '0');\nset_param(stepBlock, 'InitialValue', '0');\nset_param(stepBlock, 'FinalValue', '1');\nadd_block('Outport', [300, 100], 'Gain');\nset_param(stepBlock, 'Name', 'r');\nset_param(get_param(stepBlock, 'Handle'), 'Position', [100, 100, 150, 180]);\n\n% Sum ブロック (S1)\nsumBlock = add_block('Sum', [200, 100], 'Gain');\nset_param(sumBlock, 'Entries', '+-');\nset_param(sumBlock, 'Name', 'S1');\nset_param(get_param(sumBlock, 'Handle'), 'Position', [200, 100, 350, 180]);\n\n% Transfer Fcn ブロック (G1)\ntransferFcnBlock = add_block('TransferFcn', [200, 250], 'Gain');\nset_param(transferFcnBlock, 'Numerator', '[1]');\nset_param(transferFcnBlock, 'Denominator', '[1 2]');\nset_param(transferFcnBlock, 'Name', 'G1');\nset_param(get_param(transferFcnBlock, 'Handle'), 'Position', [200, 250, 350, 400]);\n\n% Outport ブロック (y)\noutportBlock = add_block('Outport', [300, 250], 'Gain');\nset_param(outportBlock, 'Name', 'y');\nset_param(get_param(outportBlock, 'Handle'), 'Position', [300, 250, 150, 400]);\n\n% エッジの作成\nconnect(stepBlock, {'r'}, sumBlock, {'in1'});\nconnect(sumBlock, {'in2'}, transferFcnBlock, {'num'});\nconnect(transferFcnBlock, {'y'}, outportBlock, {'out'});\n\n% フィードバックループの作成\nfeedbackLine = add_block('Sum', [200, 150], 'Gain');\nset_param(feedbackLine, 'Entries', '+-');\nset_param(feedbackLine, 'Name', ''); %名前なしで良い\nset_param(get_param(feedbackLine, 'Handle'), 'Position', [200, 150, 350, 230]);\n\nconnect(outportBlock, {'out'}, feedbackLine, {'in2'});\nconnect(feedbackLine, {'in1'}, sumBlock, {'in2'});\n\n\n% モデルの保存\nsave_system(modelName);\n\n% % シミュレーションの実行 (必要に応じて)\n% sim('exp_model');\n"
+}

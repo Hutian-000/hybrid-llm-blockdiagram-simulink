@@ -1,0 +1,26 @@
+% 公開用の自作ブロック線図（ユニティフィードバック、プラント 1/(s+2)）
+% FBSIGN を "-"（負帰還）または "+"（正帰還）に置き換えて使う。それ以外は2枚で完全に同じ。
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  >={Latex[length=2.6mm]},
+  line width=0.8pt,
+  block/.style={draw, minimum width=22mm, minimum height=12mm},
+  sum/.style={draw, circle, minimum size=7mm, inner sep=0pt}
+]
+  \node (in) {};
+  \node[sum, right=18mm of in] (s) {};
+  \node[block, right=16mm of s] (g) {$\dfrac{1}{s+2}$};
+  \coordinate[right=16mm of g] (br);
+  \node[right=12mm of br] (out) {};
+
+  \draw[->] (in) node[left] {$R(s)$} -- node[pos=0.85, above] {$+$} (s);
+  \draw[->] (s) -- (g);
+  \draw (g) -- (br);
+  \draw[->] (br) -- (out) node[right] {$Y(s)$};
+  \fill (br) circle (1.6pt);
+  \draw[->] (br) -- ++(0,-16mm) -| node[pos=0.88, right] {$FBSIGN$} (s);
+\end{tikzpicture}
+\end{document}

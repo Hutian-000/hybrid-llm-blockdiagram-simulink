@@ -1,0 +1,14 @@
+{
+  "mfile": ".\\runs\\A_codegen\\img_A_e1bff235.m",
+  "run_ok": true,
+  "error": "",
+  "sum_signs": "++",
+  "sum_port_src": [
+    "step",
+    "feedback"
+  ],
+  "feedback_sign": "+",
+  "final_value": 1.499999998969314,
+  "expected_final": 1,
+  "final_ok": false
+}

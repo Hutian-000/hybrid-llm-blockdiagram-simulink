@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-3-12b",
+  "input": "inputs\\C\\img_B.json",
+  "run": 5,
+  "seed": 46,
+  "temperature": 0.7,
+  "elapsed_s": 44.98,
+  "usage": {
+    "prompt_tokens": 652,
+    "completion_tokens": 675,
+    "total_tokens": 1327,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 15.820185796580859,
+    "time_to_first_token": 0.314448,
+    "generation_time": 42.918245999999996,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "% モデル名は exp_model とする。同じ名前のモデルが開いていたら、保存せずに閉じてから new_system で作り直す。\ntry\n    open_system('exp_model');\n    save_system('exp_model', 'exp_model');\n    close_system('exp_model');\ncatch\nend\n\nnew_system('exp_model');\n\n% 入力 r は Step ブロック（Step time = 0、Initial value = 0、Final value = 1）にする。\nstep_block = add_block('Step', [50, 200], 'r');\nset_param(step_block, 'StepTime', '0');\nset_param(step_block, 'InitialValue', '0');\nset_param(step_block, 'FinalValue', '1');\n\n% 出力 y は、ルートの Outport ブロック（名前は y）につなぐ。フィードバックは、y に入る直前の信号から分岐させる。\noutport_block = add_block('Outport', [50, 50], 'y');\n\n% 加算点は Sum ブロック、伝達関数は Transfer Fcn ブロックを使う。Sum の Inputs は、JSONの符号の並びどおりにする（例: \"+-\"）。\nsum_block = add_block('Sum', [250, 200], 'S1');\ntransferFcn_block = add_block('TransferFcn', [450, 200], 'G1');\n\n% ブロックの位置は重ならないように設定する。\nset_param(sum_block, 'Position', [250, 180, 300, 220]);\nset_param(transferFcn_block, 'Position', [450, 180, 500, 220]);\n\n% edges: 信号のつながり。\"y\" は出力信号、\"r\" は入力信号。\nadd_line('exp_model', 'r', 'S1');\nadd_line('exp_model', 'S1', 'G1');\nadd_line('exp_model', 'G1', 'y');\nadd_line('exp_model', 'y', 'S1');\n\n% Transfer Fcn ブロックのパラメータ設定\nset_param(transferFcn_block, 'Numerator', '[1]');\nset_param(transferFcn_block, 'Denominator', '[1 2]');\n\n% Sum ブロックの Inputs 設定\nset_param(sum_block, 'InputSigns', {'+', '-'});\nset_param(sum_block, 'ShowPortNumbers', 'on');\n\n% Outportブロックの設定\nset_param(outport_block, 'Name','y');\nset_param(outport_block, 'Position',[50,40,80,60]);\n\n% 最後に save_system('exp_model') で、現在のフォルダに保存する。シミュレーションの実行はしない。\nsave_system('exp_model', 'exp_model');\n"
+}

@@ -1,0 +1,37 @@
+{
+  "model": "qwen/qwen3-vl-8b",
+  "image": "img_A.png",
+  "run": 3,
+  "seed": 44,
+  "temperature": 0.7,
+  "max_tokens": 1024,
+  "schema": true,
+  "elapsed_s": 6.24,
+  "usage": {
+    "prompt_tokens": 682,
+    "completion_tokens": 204,
+    "total_tokens": 886,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 49.43005683482545,
+    "time_to_first_token": 0.032394,
+    "generation_time": 4.139207000000001,
+    "stop_reason": "eosFound"
+  },
+  "model_info": {
+    "arch": "qwen3vl",
+    "quant": "Q4_K_M",
+    "format": "gguf",
+    "context_length": 4096
+  },
+  "runtime": {
+    "name": "llama.cpp-win-x86_64-nvidia-cuda12-avx2",
+    "version": "2.84.0",
+    "supported_formats": [
+      "gguf"
+    ]
+  }
+}

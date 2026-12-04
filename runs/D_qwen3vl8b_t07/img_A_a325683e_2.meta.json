@@ -1,0 +1,23 @@
+{
+  "model": "qwen/qwen3-vl-8b",
+  "input": "inputs\\A\\img_A_a325683e.json",
+  "run": 2,
+  "seed": 43,
+  "temperature": 0.7,
+  "elapsed_s": 9.81,
+  "usage": {
+    "prompt_tokens": 665,
+    "completion_tokens": 392,
+    "total_tokens": 1057,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "stats": {
+    "tokens_per_second": 50.82075519642222,
+    "time_to_first_token": 0.035283999999999996,
+    "generation_time": 7.728991,
+    "stop_reason": "eosFound"
+  },
+  "raw_output": "close_system('exp_model', 'r');\nnew_system('exp_model');\n\n% Step block for input 'r'\nstep_block = add_block('simulink/Continuous/Step', 'exp_model/r');\nset_param(step_block, 'StepTime', '0', 'InitialValue', '0', 'FinalValue', '1');\n\n% Sum block for S1\nsum_block = add_block('simulink/Math Operations/Sum', 'exp_model/S1');\nset_param(sum_block, 'Inputs', '+');\n\n% Transfer function block for G1\ntf_block = add_block('simulink/Continuous/Transfer Fcn', 'exp_model/G1');\nset_param(tf_block, 'Numerator', '1', 'Denominator', '1 2');\n\n% Outport block for output 'y'\noutport_block = add_block('simulink/Sinks/Outport', 'exp_model/y');\nset_param(outport_block, 'Name', 'y');\n\n% Connect edges\nadd_line('exp_model', 'r', 'S1', '1');\nadd_line('exp_model', 'S1', 'G1', '1');\nadd_line('exp_model', 'G1', 'y', '1');\nadd_line('exp_model', 'y', 'S1', '2');\n\n% Set block positions to avoid overlap\nset_param('exp_model/r', 'Position', '[50 200 100 300]');\nset_param('exp_model/S1', 'Position', '[200 150 100 300]');\nset_param('exp_model/G1', 'Position', '[300 100 100 300]');\nset_param('exp_model/y', 'Position', '[400 150 100 300]');\n\nsave_system('exp_model');"
+}
